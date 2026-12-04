@@ -1,10 +1,14 @@
 {
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.2"
-  }
+    "name": "enjoyable",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A YouTube-like video-on-demand platform built using a microservices architecture.",
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-plugin-prettier": "^5.5.7",
+        "globals": "^17.15.0",
+        "prettier": "^3.10.2"
+    }
 }
