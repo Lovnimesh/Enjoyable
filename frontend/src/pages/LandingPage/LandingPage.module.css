@@ -1,0 +1,219 @@
+.landing {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.hero {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  padding: 110px clamp(20px, 5vw, 64px) 64px;
+  overflow: hidden;
+}
+
+.backdropWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.backdropImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  filter: brightness(1.08) saturate(1.12);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(20, 21, 19, 0.84) 0%,
+      rgba(20, 21, 19, 0.56) 38%,
+      rgba(20, 21, 19, 0.08) 65%,
+      rgba(20, 21, 19, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(20, 21, 19, 0.32) 0%,
+      rgba(20, 21, 19, 0) 32%,
+      rgba(20, 21, 19, 0.18) 76%,
+      #141513 100%
+    );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.heroInner {
+  max-width: 470px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.title {
+  margin: 0 0 22px;
+  font-family: var(--font-cinema);
+  font-size: clamp(3.6rem, 7.5vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+}
+
+.glassCard {
+  padding: 24px 26px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow);
+}
+
+.lead {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #e4e4e2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--accent-primary);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--transition-smooth);
+}
+
+.primaryBtn:hover {
+  background: var(--accent-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(229, 9, 20, 0.45);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.secondaryBtn:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.aboutSection {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 5vw, 64px) 48px;
+}
+
+.aboutHeader {
+  margin-bottom: 24px;
+}
+
+.aboutTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.aboutSub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.pillarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillarCard {
+  padding: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 18px;
+  box-shadow: var(--glass-shadow);
+}
+
+.pillarTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pillarText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .pillarGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,30 @@
+.appShell {
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(
+            circle at 12% 14%,
+            rgb(21 21 21 / 94%) 0%,
+            transparent 42%
+        ),
+        radial-gradient(circle at 86% 18%, rgb(104 3 3 / 10%) 0%, #06060612 38%);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.workspaceShell {
+    flex: 1;
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 92px clamp(18px, 4vw, 48px) 48px;
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+}
+
+.pageContent {
+    flex: 1;
+    min-width: 0;
+}

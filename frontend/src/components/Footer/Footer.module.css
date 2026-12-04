@@ -1,0 +1,56 @@
+.footer {
+  margin-top: auto;
+  padding: 32px clamp(20px, 5vw, 64px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-secondary);
+}
+
+.inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brandGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand {
+  font-family: var(--font-cinema);
+  font-size: 1.45rem;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.tagline {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.linkBtn {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.linkBtn:hover {
+  color: var(--text-primary);
+}
+
+.copy {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
