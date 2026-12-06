@@ -4,9 +4,15 @@ class AppError extends Error {
 
         this.statusCode = statusCode;
 
-        this.status = `${statusCode}`.startsWith('4') ? 'error' : 'success';
+        // 400 -> fail, 500 -> error
+        this.status = `${statusCode}`.startsWith('4') ? 'fail' : 'error';
 
-        this.isOperational = false;
+        this.isOperational = true;
+        // operational-> Exception userbased(400/404/401)
+        // programming error -> internal server error(500)
+
+        Error.captureStackTrace(this, this.constructor);
+        // to capture the stacktrace of the error
     }
 }
 

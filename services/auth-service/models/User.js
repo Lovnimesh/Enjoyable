@@ -31,3 +31,6 @@ const userSchema = new mongoose.Schema({
         select: false, // to avoid sending as response
     },
 });
+
+const User = mongoose.model('User', userSchema);
+export default User;

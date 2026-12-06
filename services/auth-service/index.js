@@ -16,6 +16,7 @@ const DATABASE_URI = process.env.MONGODB_URI.replace(
 
 const connectDB = async () => {
     try {
+        console.log(process);
         await mongoose.connect(DATABASE_URI, {
             dbName: 'ENJOYABLE-AUTH-DB',
         });
