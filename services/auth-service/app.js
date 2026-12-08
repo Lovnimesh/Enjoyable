@@ -6,6 +6,7 @@ const app = express();
 
 // Global middleware
 app.use(express.json({ limit: '10kb' }));
+app.set('json spaces', 2);
 
 // routes
 app.use('/api/v1/users', userRouter);

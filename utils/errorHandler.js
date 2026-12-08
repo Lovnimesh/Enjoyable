@@ -24,7 +24,7 @@ const sendErrorProd = (err, req, res) => {
 
 const globalErrorHandler = (err, req, res, next) => {
     err.statusCode = err.statusCode || 500;
-    err.status = err.statusCode || 'error';
+    err.status = err.status || 'error';
 
     if (process.env.NODE_ENV === 'DEVELOPMENT') {
         sendErrorDev(err, req, res);

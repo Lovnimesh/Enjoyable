@@ -4,11 +4,6 @@ import bcrypt from 'bcryptjs';
 
 const userSchema = new Schema(
     {
-        username: {
-            type: String,
-            required: [true, 'user must have username'],
-            unique: true,
-        },
         name: {
             type: String,
             required: [true, 'please enter your name'],
@@ -50,15 +45,14 @@ const userSchema = new Schema(
 );
 
 // this only works on create and save
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
     // is modified check the query field
-    if (!this.isModified('password')) return next();
+    if (!this.isModified('password')) return;
 
     this.password = await bcrypt.hash(this.password, 12);
 
     // after hasing remove the confirmPassword field
     this.confirmPassword = undefined;
-    next();
 });
 
 const User = mongoose.model('User', userSchema);
