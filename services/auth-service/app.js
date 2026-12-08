@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json({ limit: '10kb' }));
 
 // routes
-app.use('/api/v1/user', userRouter);
+app.use('/api/v1/users', userRouter);
 
 // handling all the error at same point
 app.use(globalErrorHandler);

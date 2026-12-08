@@ -1,7 +1,7 @@
 const catchAsync = (fn) => {
-    return (_req, _res, next) => {
+    return (req, res, next) => {
         // fn.catch((err) => next(err));
-        fn.catch(next);
+        fn(req, res, next).catch(next);
     };
 };
 
