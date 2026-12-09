@@ -26,3 +26,5 @@ export const signUp = catchAsync(async (req, res, next) => {
         token,
     });
 });
+
+export const login = catchAsync(async (req, res, next) => {});
