@@ -38,9 +38,24 @@ const userSchema = new Schema(
                 message: 'please enter the same password',
             },
         },
+        passwordChangedAt: String,
     },
     {
-        methods: {},
+        methods: {
+            async verifyPassword(password) {
+                return await bcrypt.compare(password, this.password);
+            },
+
+            passwordChangedAfter(JWTtimeStamp) {
+                //
+                const changedTimeStamp = parseInt(
+                    this.passwordChangedAt.getTime() / 1000,
+                    10,
+                );
+
+                return JWTtimeStamp < changedTimeStamp;
+            },
+        },
     },
 );
 
@@ -53,6 +68,14 @@ userSchema.pre('save', async function () {
 
     // after hasing remove the confirmPassword field
     this.confirmPassword = undefined;
+});
+
+// sving the paswword changed at time
+userSchema.pre('save', function (next) {
+    // if password is not modified or new document is created  return
+    if (!this.isModified('password') || this.isNew()) return next();
+
+    this.passwordChangedAt = Date.now() - 1000;
 });
 
 const User = mongoose.model('User', userSchema);
