@@ -14,6 +14,18 @@ const signToken = (id) => {
     return token;
 };
 
+const createAndSendToken = (res, user, statuCode) => {
+    const token = signToken(user._id);
+
+    return res.status(statuCode).json({
+        status: 'success',
+        token,
+        data: {
+            user,
+        },
+    });
+};
+
 export const signUp = catchAsync(async (req, res, next) => {
     const { email, password, confirmPassword, name } = req.body;
     const newUser = await User.create({
@@ -22,15 +34,8 @@ export const signUp = catchAsync(async (req, res, next) => {
         password,
         confirmPassword,
     });
-    const token = signToken(newUser._id);
 
-    res.status(201).json({
-        status: 'success',
-        token,
-        data: {
-            newUser,
-        },
-    });
+    createAndSendToken(res, newUser, 201);
 });
 
 export const login = catchAsync(async (req, res, next) => {
@@ -51,17 +56,10 @@ export const login = catchAsync(async (req, res, next) => {
         );
     }
 
-    const token = signToken(user._id);
+    user.password = undefined;
 
     // 3) return success response
-    user.password = undefined;
-    res.status(200).json({
-        status: 'success',
-        token,
-        data: {
-            user,
-        },
-    });
+    createAndSendToken(res, user, 200);
 });
 
 export const protect = catchAsync(async (req, res, next) => {
@@ -79,7 +77,7 @@ export const protect = catchAsync(async (req, res, next) => {
         // insteading of using callback function we will promisify the verify method
         const decoded = await promisify(jwt.verify)(
             token,
-            process.config.env.JWT_SECRET_KEY,
+            process.env.JWT_SECRET_KEY,
         );
 
         // 2) checkers ->
@@ -104,4 +102,27 @@ export const protect = catchAsync(async (req, res, next) => {
 
         next();
     }
+});
+
+export const updatePassword = catchAsync(async (req, res, next) => {
+    // 1) get the password
+    const { currPassword, newPassword, confirmPassword } = req.body;
+
+    if (!currPassword || !newPassword || !confirmPassword)
+        next(new AppError(400, 'please enter the all information'));
+
+    // 2) verify the currPassword (after the protect middleware it will be called) and user
+    const user = await User.findOne(req.user._id).select('+password'); // (since select = false)
+
+    if (!(await user.verifyPassword(currPassword)))
+        return next(new AppError(401, 'please enter the correct password'));
+
+    // 3) updates the password and send the response
+    user.password = newPassword;
+    user.confirmPassword = confirmPassword;
+
+    await user.save();
+    user.password = undefined;
+
+    createAndSendToken(res, user, 200);
 });

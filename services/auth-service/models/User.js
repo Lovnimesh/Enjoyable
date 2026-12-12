@@ -38,7 +38,7 @@ const userSchema = new Schema(
                 message: 'please enter the same password',
             },
         },
-        passwordChangedAt: String,
+        passwordChangedAt: Date,
     },
     {
         methods: {
@@ -73,7 +73,7 @@ userSchema.pre('save', async function () {
 // sving the paswword changed at time
 userSchema.pre('save', function (next) {
     // if password is not modified or new document is created  return
-    if (!this.isModified('password') || this.isNew()) return next();
+    if (!this.isModified('password') || this.isNew) return next();
 
     this.passwordChangedAt = Date.now() - 1000;
 });
