@@ -4,6 +4,7 @@ import { promisify } from 'util';
 import User from '../models/User.js';
 import AppError from '../../../utils/appError.js';
 import catchAsync from '../../../utils/catchAsync.js';
+import sendEmail from '../utils/email.js';
 
 // sign the token
 const signToken = (id) => {
@@ -125,4 +126,57 @@ export const updatePassword = catchAsync(async (req, res, next) => {
     user.password = undefined;
 
     createAndSendToken(res, user, 200);
+});
+
+export const restrictTo = (...roles) => {
+    return (req, res, next) => {
+        if (!roles.include(req.user.role))
+            return next(new AppError(403, 'You are not authorised'));
+
+        next();
+    };
+};
+
+export const forgotPassword = catchAsync(async (req, res, next) => {
+    // implement forgot password
+    // 1) verify the email
+    const user = User.findById(req.body.email);
+
+    if (!user)
+        return next(new AppError(404, 'there is no user with this email'));
+
+    // 2) generating the random reset token
+    const resetToken = user.createResetPasswordToken();
+
+    // save the document
+    await user.save({ validateBeforeSave: false });
+
+    // 3) send the mail
+    const resetURL = `${req.protocol}://${req.get('host')}/apiv1/users/resetPassword/${resetToken}`;
+
+    const message = `Forgot your password? Submit a PATCH request with your new password and passwordConfirm to: ${resetURL}\nIf you didn't forgot your password, please ignore this email!`;
+
+    try {
+        await sendEmail({
+            email: user.email,
+            subject: 'Password reset token (only valid for 10 mins)',
+            message,
+        });
+    } catch (e) {
+        user.resetPasswordToken = undefined;
+        user.passwordResetExpires = undefined;
+
+        await user.save({ validationBeforeSave: false });
+
+        return next(
+            new AppError(
+                500,
+                'There was an error sending the email, try again later',
+            ),
+        );
+    }
+});
+
+export const resetPassword = catchAsync(async (req, res, next) => {
+    // implement reset password
 });

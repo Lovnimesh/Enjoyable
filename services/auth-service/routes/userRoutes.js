@@ -1,7 +1,9 @@
 import express from 'express';
 import {
+    forgotPassword,
     login,
     protect,
+    resetPassword,
     signUp,
     updatePassword,
 } from '../controllers/authController.js';
@@ -16,6 +18,10 @@ router.post('/login', login);
 
 // updatePassword
 router.post('/updatePassword', protect, updatePassword);
+
+// forgotPassword and resetPassword
+router.post('/forgotPassword', forgotPassword);
+router.post('/resetPassword', resetPassword);
 
 // me
 

@@ -39,6 +39,11 @@ const userSchema = new Schema(
             },
         },
         passwordChangedAt: Date,
+        resetPasswordToken: String,
+        passwordResetExpires: Date,
+        active: {
+            type: Boolean,
+        },
     },
     {
         methods: {
@@ -54,6 +59,20 @@ const userSchema = new Schema(
                 );
 
                 return JWTtimeStamp < changedTimeStamp;
+            },
+
+            createResetPasswordToken() {
+                const resetToken = crypto.randomBytes(32).toString('hex');
+
+                // we have to hash it before to save into the db
+                this.resetPasswordToken = crypto
+                    .createHash('sha256')
+                    .update(resetToken)
+                    .digest('hex');
+
+                this.passwordResetExpires = Date.now() + 10 * 60 * 1000;
+
+                return resetToken;
             },
         },
     },
