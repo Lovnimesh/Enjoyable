@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import validator from 'validator';
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 
 const userSchema = new Schema(
     {
@@ -92,7 +93,7 @@ userSchema.pre('save', async function () {
 // sving the paswword changed at time
 userSchema.pre('save', function (next) {
     // if password is not modified or new document is created  return
-    if (!this.isModified('password') || this.isNew) return next();
+    if (!this.isModified('password') || this.isNew) return;
 
     this.passwordChangedAt = Date.now() - 1000;
 });

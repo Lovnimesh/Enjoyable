@@ -10,18 +10,15 @@ import {
 
 const router = express.Router();
 
-// signup
-router.post('/signup', signUp);
+router.post('/signup', signUp); // signup
 
-// login
-router.post('/login', login);
+router.post('/login', login); // login
 
-// updatePassword
-router.post('/updatePassword', protect, updatePassword);
+router.patch('/updatePassword', protect, updatePassword); // updatePassword
 
 // forgotPassword and resetPassword
 router.post('/forgotPassword', forgotPassword);
-router.post('/resetPassword', resetPassword);
+router.patch('/resetPassword/:token', resetPassword);
 
 // me
 

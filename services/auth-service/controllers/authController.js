@@ -18,6 +18,8 @@ const signToken = (id) => {
 const createAndSendToken = (res, user, statuCode) => {
     const token = signToken(user._id);
 
+    user.password = undefined;
+
     return res.status(statuCode).json({
         status: 'success',
         token,
@@ -56,8 +58,6 @@ export const login = catchAsync(async (req, res, next) => {
             new AppError(401, 'Please Enter correct password or email'),
         );
     }
-
-    user.password = undefined;
 
     // 3) return success response
     createAndSendToken(res, user, 200);
@@ -123,7 +123,6 @@ export const updatePassword = catchAsync(async (req, res, next) => {
     user.confirmPassword = confirmPassword;
 
     await user.save();
-    user.password = undefined;
 
     createAndSendToken(res, user, 200);
 });
@@ -140,7 +139,7 @@ export const restrictTo = (...roles) => {
 export const forgotPassword = catchAsync(async (req, res, next) => {
     // implement forgot password
     // 1) verify the email
-    const user = User.findById(req.body.email);
+    const user = await User.findOne({ email: req.body.email });
 
     if (!user)
         return next(new AppError(404, 'there is no user with this email'));
@@ -163,10 +162,11 @@ export const forgotPassword = catchAsync(async (req, res, next) => {
             message,
         });
     } catch (e) {
+        console.log(e);
         user.resetPasswordToken = undefined;
         user.passwordResetExpires = undefined;
 
-        await user.save({ validationBeforeSave: false });
+        await user.save({ validateBeforeSave: false });
 
         return next(
             new AppError(
@@ -175,8 +175,34 @@ export const forgotPassword = catchAsync(async (req, res, next) => {
             ),
         );
     }
+
+    res.status(200).json({
+        status: 'success',
+        message: 'token sent to mail',
+    });
 });
 
 export const resetPassword = catchAsync(async (req, res, next) => {
     // implement reset password
+
+    // 1) Get User based on the token if password reset expires
+    const hashedToken = crypto
+        .createHash('sha256')
+        .update(req.params.token)
+        .digest('hex');
+
+    const user = await User.findOne({
+        reserPasswordToken: hashedToken,
+        passwordResetExpires: { $gt: Date.now() },
+    });
+    // 2) if token has not expired means there will be user then update the  password and set the value of tokenn to null
+    if (!user) return next(400, 'token is invalid or expired');
+
+    user.password = req.body.password;
+    user.confirmPassword = req.body.confirmPassword;
+
+    user.resetPasswordToken = undefined;
+    user.passwordResetExpires = undefined;
+
+    createAndSendToken(res, user, 200);
 });
