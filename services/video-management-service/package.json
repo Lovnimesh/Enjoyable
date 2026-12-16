@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "description": "searching, uploading, publishing, retreiving, deleting video metadata and videos",
     "main": "server.js",
+    "type": "module",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "start": "node server.js",
@@ -24,3 +25,4 @@
         "mongoose": "^9.13.6"
     }
 }
+

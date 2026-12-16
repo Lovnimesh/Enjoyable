@@ -2,12 +2,12 @@ import dotenv from 'dotenv';
 dotenv.config({ path: './.env' });
 
 import mongoose from 'mongoose';
-import app from './app';
+import app from './app.js';
 
 const port = process.env.PORT || 5002;
 
 const DBURI = process.env.MONGODB_URI.replace(
-    'db_password',
+    '<db_password>',
     process.env.MONGODB_PASSWORD,
 );
 
