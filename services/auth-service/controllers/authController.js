@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { promisify } from 'util';
 
-import User from '../models/User.js';
+import User from '../models/userModel.js';
 import AppError from '../../../utils/appError.js';
 import catchAsync from '../../../utils/catchAsync.js';
 import sendEmail from '../utils/email.js';
